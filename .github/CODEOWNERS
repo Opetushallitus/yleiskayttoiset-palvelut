@@ -4,7 +4,7 @@
 # No automatic code owner reviews for files Renovate can update.
 # These exclusions also apply to changes made by human contributors.
 package.json
-package-lock.json
+pnpm-lock.yaml
 pom.xml
 Dockerfile
 docker-compose.yml

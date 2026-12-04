@@ -21,7 +21,7 @@ function deploy {
   local -r env="$1"
   require_docker
   init_nodejs
-  npm_ci_if_package_lock_has_changed
+  pnpm_ci_if_lockfile_has_changed
   if [ "${env}" == "util" ]; then
     deploy_util
   else
@@ -32,7 +32,7 @@ function deploy {
 function deploy_util {
   bootstrap_cdk
   export_aws_credentials "util"
-  npx cdk --app "npx ts-node ${repo}/src/cdk-app-util.ts" deploy --require-approval never --all
+  pnpm exec cdk --app "pnpm exec ts-node ${repo}/src/cdk-app-util.ts" deploy --require-approval never --all
 }
 
 function deploy_env {
@@ -45,7 +45,7 @@ function deploy_env {
     export CDK_DEPLOY_TARGET_REGION=${region}
   fi
   login_to_docker_if_possible
-  npx cdk --app "npx ts-node ${repo}/src/cdk-app.ts" deploy --require-approval never --all
+  pnpm exec cdk --app "pnpm exec ts-node ${repo}/src/cdk-app.ts" deploy --require-approval never --all
 }
 
 function bootstrap_cdk {
@@ -66,10 +66,10 @@ function bootstrap_cdk_for_env {
   info "Bootstrapping CDK for env ${env} at ${account_id}/${region}"
 
   if [ "${env}" == "util" ]; then
-      npx cdk bootstrap "aws://${account_id}/${region}"
-      npx cdk bootstrap "aws://${account_id}/us-east-1"
+      pnpm exec cdk bootstrap "aws://${account_id}/${region}"
+      pnpm exec cdk bootstrap "aws://${account_id}/us-east-1"
   else
-      npx cdk bootstrap "aws://${account_id}/${region}" \
+      pnpm exec cdk bootstrap "aws://${account_id}/${region}" \
           --trust "${util_account_id}" \
           --trust-for-lookup "${util_account_id}" \
           --cloudformation-execution-policies "arn:aws:iam::${account_id}:policy/CDKDeploymentTargetPermissions"
@@ -80,7 +80,7 @@ function bootstrap_cdk_for_env {
 }
 
 function setup_cdk_deployment_target_policy {
-  npx ts-node "${repo}/src/setup-cdk-deployment-target-policy.ts"
+  pnpm exec ts-node "${repo}/src/setup-cdk-deployment-target-policy.ts"
 }
 
 function is_running_on_codebuild {
