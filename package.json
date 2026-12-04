@@ -1,5 +1,5 @@
 {
-  "packageManager": "pnpm@12.21.0",
+  "packageManager": "pnpm@12.25.1",
   "dependencies": {
     "@aws-sdk/client-cloudwatch": "^3.777.0",
     "@aws-sdk/client-iam": "^3.515.0",
