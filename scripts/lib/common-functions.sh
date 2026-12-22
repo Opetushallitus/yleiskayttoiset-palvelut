@@ -43,16 +43,16 @@ function pnpm_ci_if_lockfile_has_changed {
     fatal "pnpm-lock.yaml is missing"
   elif [ ! -f "./node_modules/package.json.checksum" ]; then
     info "package.json checksum missing"
-    pnpm install --frozen-lockfile
+    pnpm ci
   elif [ ! -f "./node_modules/pnpm-lock.yaml.checksum" ]; then
     info "pnpm-lock.yaml checksum missing"
-    pnpm install --frozen-lockfile
+    pnpm ci
   elif ! shasum --check "./node_modules/package.json.checksum"; then
     info "package.json changed"
-    pnpm install --frozen-lockfile
+    pnpm ci
   elif ! shasum --check "./node_modules/pnpm-lock.yaml.checksum"; then
     info "pnpm-lock.yaml changed"
-    pnpm install --frozen-lockfile
+    pnpm ci
   else
     info "No changes in package.json or pnpm-lock.yaml"
   fi
