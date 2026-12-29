@@ -10,6 +10,9 @@ const GITHUB_REPO_INCUBATOR_CHECKS = {
     "Opetushallitus/viestinvalityspalvelu": [],
     "Opetushallitus/tiedotuspalvelu": [],
     "Opetushallitus/java-utils": [],
+    "Opetushallitus/virkailija-raamit": [],
+    "Opetushallitus/virkailijan-tyopoyta": [],
+    "Opetushallitus/lokalisointi": [],
 };
 const GITHUB_REPOS = Object.keys(GITHUB_REPO_INCUBATOR_CHECKS)
 
