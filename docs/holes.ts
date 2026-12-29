@@ -127,7 +127,6 @@ async function main() {
         "github.com/Opetushallitus/kouta-indeksoija",
         "github.com/Opetushallitus/kouta-internal",
         "github.com/Opetushallitus/kouta-ui",
-        "github.com/Opetushallitus/lokalisointi",
         "github.com/Opetushallitus/maksut",
         "github.com/Opetushallitus/ohjausparametrit",
         "github.com/Opetushallitus/omatsivut",
@@ -157,8 +156,6 @@ async function main() {
         "github.com/Opetushallitus/valinta-tulos-service",
         "github.com/Opetushallitus/valintojen-toteuttaminen",
         "github.com/Opetushallitus/viestintapalvelu",
-        "github.com/Opetushallitus/virkailija-raamit",
-        "github.com/Opetushallitus/virkailijan-tyopoyta",
       ]
     },
   ]
