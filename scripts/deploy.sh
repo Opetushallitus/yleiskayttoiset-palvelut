@@ -32,7 +32,7 @@ function deploy {
 function deploy_util {
   bootstrap_cdk
   export_aws_credentials "util"
-  pnpm exec cdk --app "pnpm exec ts-node ${repo}/src/cdk-app-util.ts" deploy --require-approval never --all
+  pnpm exec cdk --app "pnpm exec tsx ${repo}/src/cdk-app-util.ts" deploy --require-approval never --all
 }
 
 function deploy_env {
@@ -45,7 +45,7 @@ function deploy_env {
     export CDK_DEPLOY_TARGET_REGION=${region}
   fi
   login_to_docker_if_possible
-  pnpm exec cdk --app "pnpm exec ts-node ${repo}/src/cdk-app.ts" deploy --require-approval never --all
+  pnpm exec cdk --app "pnpm exec tsx ${repo}/src/cdk-app.ts" deploy --require-approval never --all
 }
 
 function bootstrap_cdk {
@@ -80,7 +80,7 @@ function bootstrap_cdk_for_env {
 }
 
 function setup_cdk_deployment_target_policy {
-  pnpm exec ts-node "${repo}/src/setup-cdk-deployment-target-policy.ts"
+  pnpm exec tsx "${repo}/src/setup-cdk-deployment-target-policy.ts"
 }
 
 function is_running_on_codebuild {
